@@ -1,0 +1,372 @@
+/* Cyber-Glass Theme - Network Packet Analyzer */
+:root {
+    --bg-primary: #050505;
+    --bg-secondary: rgba(10, 10, 10, 0.45);
+    --accent-cyan: #00e5ff;
+    --accent-red: #ff003c;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Fira Code', monospace;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    backdrop-filter: blur(5px);
+}
+
+/* Header */
+.header {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    color: var(--accent-cyan);
+    text-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.header i {
+    margin-right: 10px;
+}
+
+/* Status Indicator */
+.status-indicator {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    background: var(--bg-secondary);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 10px;
+    background-color: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.status-dot.active {
+    background-color: var(--accent-red);
+    box-shadow: 0 0 10px var(--accent-red);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 0, 60, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 0, 60, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 0, 60, 0);
+    }
+}
+
+/* Control Panel */
+.control-panel {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(16px);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+}
+
+.control-group label {
+    margin-right: 10px;
+    color: var(--accent-cyan);
+}
+
+.control-group input {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 8px 15px;
+    border-radius: 5px;
+    width: 250px;
+    font-family: 'Fira Code', monospace;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+/* Buttons */
+.btn-capture {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Fira Code', monospace;
+}
+
+.btn-start {
+    background: rgba(0, 229, 255, 0.2);
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+}
+
+.btn-start:hover:not(:disabled) {
+    background: rgba(0, 229, 255, 0.3);
+    box-shadow: 0 0 15px var(--accent-cyan);
+}
+
+.btn-stop {
+    background: rgba(255, 0, 60, 0.2);
+    color: var(--accent-red);
+    border: 1px solid var(--accent-red);
+}
+
+.btn-stop:hover:not(:disabled) {
+    background: rgba(255, 0, 60, 0.3);
+    box-shadow: 0 0 15px var(--accent-red);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Fira Code', monospace;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Packet Display */
+.packet-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.packet-header {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(16px);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.packet-header h2 {
+    color: var(--accent-cyan);
+}
+
+.packet-count {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 5px 15px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+}
+
+/* Table */
+.table-container {
+    flex: 1;
+    overflow: auto;
+    margin: 20px;
+    background: var(--bg-secondary);
+    backdrop-filter: blur(16px);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+#packetTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#packetTable th {
+    background: #0f0f0f;
+    padding: 12px 15px;
+    text-align: left;
+    color: var(--accent-cyan);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#packetTable td {
+    padding: 10px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+}
+
+#packetTable tr:hover {
+    background: rgba(0, 229, 255, 0.05);
+}
+
+#packetTable tr:last-child td {
+    border-bottom: none;
+}
+
+/* Footer */
+.footer {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(16px);
+    padding: 10px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Modal */
+.modal {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--accent-cyan);
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+.modal-content h2 {
+    color: var(--accent-cyan);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.consent-text {
+    margin-bottom: 25px;
+    color: var(--text-primary);
+}
+
+.consent-text p {
+    margin-bottom: 15px;
+}
+
+.consent-text ul {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+.consent-text li {
+    margin-bottom: 8px;
+}
+
+.btn-primary {
+    background: rgba(0, 229, 255, 0.2);
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    display: block;
+    margin: 0 auto;
+    font-family: 'Fira Code', monospace;
+}
+
+.btn-primary:hover {
+    background: rgba(0, 229, 255, 0.3);
+    box-shadow: 0 0 15px var(--accent-cyan);
+}
+
+/* App border when sniffing */
+.app-container.sniffing {
+    border: 2px solid var(--accent-red);
+    box-shadow: 0 0 20px var(--accent-red);
+    animation: border-pulse 2s infinite;
+}
+
+@keyframes border-pulse {
+    0% {
+        box-shadow: 0 0 5px var(--accent-red);
+    }
+    50% {
+        box-shadow: 0 0 20px var(--accent-red);
+    }
+    100% {
+        box-shadow: 0 0 5px var(--accent-red);
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-cyan);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 229, 255, 0.7);
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRODIGY_CS_05 - Network Packet Analyzer</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Fira Code -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Socket.IO client -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fa-solid fa-shield-halved"></i> Network Packet Analyzer</h1>
+                <div class="status-indicator">
+                    <div id="statusDot" class="status-dot"></div>
+                    <span id="statusText">Idle</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <div class="control-group">
+                <label for="bpfFilter"><i class="fa-solid fa-filter"></i> BPF Filter:</label>
+                <input type="text" id="bpfFilter" placeholder="e.g., tcp port 80, ip host 192.168.1.1">
+            </div>
+            <div class="control-buttons">
+                <button id="startBtn" class="btn-capture btn-start" disabled><i class="fa-solid fa-play"></i> Start Capture</button>
+                <button id="stopBtn" class="btn-capture btn-stop" disabled><i class="fa-solid fa-stop"></i> Stop Capture</button>
+                <button id="clearBtn" class="btn-secondary" disabled><i class="fa-solid fa-trash-can"></i> Clear</button>
+            </div>
+        </section>
+
+        <!-- Packet Display -->
+        <main class="packet-display">
+            <div class="packet-header">
+                <h2><i class="fa-solid fa-list"></i> Captured Packets</h2>
+                <div class="packet-count">
+                    <span>Packets: <strong id="packetCount">0</strong></span>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="packetTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Time</th>
+                            <th>Source IP</th>
+                            <th>Destination IP</th>
+                            <th>Protocol</th>
+                            <th>Src Port</th>
+                            <th>Dst Port</th>
+                            <th>Length (B)</th>
+                            <th>Info</th>
+                        </tr>
+                    </thead>
+                    <tbody id="packetTableBody">
+                        <!-- Packets will be dynamically appended here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Developed by Tejas Anil Gavade | Prodigy InfoTech Cybersecurity Intern</p>
+        </footer>
+    </div>
+
+    <!-- Consent Modal -->
+    <div id="consentModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fa-solid fa-circle-exclamation"></i> Network Surveillance Consent</h2>
+            <div class="consent-text">
+                <p>This tool is designed for educational, forensic, and authorized network security analysis. To continue, you must agree to the following terms:</p>
+                <ul>
+                    <li>You have explicit authorization to monitor and capture network traffic on this device's interfaces.</li>
+                    <li>You will not intercept, view, or record traffic belonging to unauthorized hosts or networks.</li>
+                    <li>You understand that unauthorized network monitoring/sniffing is illegal and may violate local and international laws.</li>
+                </ul>
+                <p>Do you accept these terms and wish to proceed?</p>
+            </div>
+            <button id="acceptBtn" class="btn-primary">I ACCEPT AND PROCEED</button>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

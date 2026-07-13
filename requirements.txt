@@ -1,0 +1,4 @@
+Flask==2.3.3
+Flask-SocketIO==5.3.6
+pywebview==4.4.1
+scapy==2.5.0
